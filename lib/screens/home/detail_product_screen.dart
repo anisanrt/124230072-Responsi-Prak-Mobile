@@ -145,15 +145,14 @@ class _DetailProductScreenState extends State<DetailProductScreen> {
                     ),
                     const SizedBox(height: 8),
 
-                    // Score
                     Row(
                       children: [
-                        const Icon(Icons.star, color: Colors.amber, size: 20),
                         const SizedBox(width: 5),
                         Text(
                           'Price: ${_productData.price}',
                           style: const TextStyle(
                             fontSize: 16,
+                            fontWeight: FontWeight.bold,
                             color: AppColors.primary,
                           ),
                         ),
@@ -171,15 +170,15 @@ class _DetailProductScreenState extends State<DetailProductScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Category',
-                            style: TextStyle(
+                          Text(
+                            'Category : ${_productData.category}',
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: AppColors.text,
                             ),
                           ),
-                          const SizedBox(height: 5),
+                          const SizedBox(height: 10),
                           const Text(
                             'Description',
                             style: TextStyle(

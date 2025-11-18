@@ -37,7 +37,7 @@ class ProductModel {
       price: (json["price"] ?? 0).toDouble(),
       image: json["image"],
       description: "",
-      category: json["category"],
+      category: "",
     );
   }
 }
