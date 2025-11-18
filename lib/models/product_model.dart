@@ -21,10 +21,7 @@ class ProductModel {
       title: json["title"] ?? "Nama Produk Tidak Diketahui",
       price: double.tryParse(json["price"].toString()) ?? 0.0,
       image:
-          json["images"]?["jpg"]?["large_image_url"] ??
-          json["images"]?["jpg"]?["image_url"] ??
-          json["image"] ??
-          "https://via.placeholder.com/80x120?text=No+Image",
+          json["image"] ?? "https://via.placeholder.com/80x120?text=No+Image",
       description: json["description"] ?? "Deskripsi tidak tersedia.",
       category: json["category"] ?? "Kategori tidak tersedia",
     );

@@ -3,10 +3,10 @@ import 'package:http/http.dart' as http;
 import 'package:responsi_prak_mobile/models/product_model.dart';
 
 class ApiService {
-  static const baseUrl = "https://fakestoreapi.com/products";
+  static const baseUrl = "https://fakestoreapi.com";
 
   Future<List<ProductModel>> fetchProducts() async {
-    final url = Uri.parse(baseUrl);
+    final url = Uri.parse("$baseUrl/products");
     try {
       final res = await http.get(url);
       if (res.statusCode == 200) {
@@ -14,23 +14,24 @@ class ApiService {
         return data.map((e) => ProductModel.fromJson(e)).toList();
       } else {
         throw Exception(
-          'Failed to load product. Status Code: ${res.statusCode}',
+          'Failed to load products. Status Code: ${res.statusCode}',
         );
       }
     } catch (e) {
-      throw Exception('Connection error while fetching product: $e');
+      throw Exception('Connection error while fetching products: $e');
     }
   }
 
   Future<ProductModel?> fetchProductsDetail(int id) async {
-    final url = Uri.parse("$baseUrl/products/$id/full");
+    final url = Uri.parse("$baseUrl/products/$id");
 
     try {
       final res = await http.get(url);
 
       if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
-        return ProductModel.fromJson(data["data"]);
+        final Map<String, dynamic> data = jsonDecode(res.body);
+
+        return ProductModel.fromJson(data);
       } else if (res.statusCode == 404) {
         return null;
       } else {

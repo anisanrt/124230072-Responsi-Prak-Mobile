@@ -46,7 +46,7 @@ class _ProductCardState extends State<ProductCard> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            isCart ? 'Ditambahkan ke Keranjang!' : 'Dihapus dari Keranjang.',
+            isCart ? 'Dihapus dari Keranjang.' : 'Ditambahkan ke Keranjang!',
           ),
         ),
       );
@@ -95,7 +95,8 @@ class _ProductCardState extends State<ProductCard> {
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.background,
+                        color: AppColors
+                            .text, // KOREKSI: Gunakan AppColors.text (Putih)
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

@@ -24,7 +24,7 @@ class _CartScreenState extends State<CartScreen> {
 
   void _loadCart() {
     setState(() {
-      _cartFuture = _cartService.getAllCart();
+      _cartFuture = _cartService.getCart();
     });
   }
 
@@ -69,7 +69,7 @@ class _CartScreenState extends State<CartScreen> {
               if (cart.isEmpty) {
                 return Center(
                   child: Text(
-                    'Belum ada anime di daftar cart.',
+                    'Keranjang masih kosong.',
                     style: TextStyle(
                       fontSize: 16,
                       color: AppColors.text.withOpacity(0.7),
